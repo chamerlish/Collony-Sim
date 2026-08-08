@@ -5,8 +5,11 @@ class_name Minion
 enum characterState{
 	IDLE,
 	WALKING,
-	WORKING,
+	INTERACTING,
 }
+
+# this is to compare it with the interactable objects available field of actions enum
+var interaction_action_index: int 
 
 const MAX_SPEED: float = 200
 const SPEED_DIVIDER: float = 2
@@ -103,10 +106,10 @@ func state_machine() -> void:
 						current_using_spot.is_used = true
 						current_using_spot.free_seal.connect(free_fishing_spot)
 						current_using_spot._start_fishing()
-						current_state = characterState.WORKING
+						current_state = characterState.INTERACTING
 			queue_redraw()
 			
-		characterState.WORKING:
+		characterState.INTERACTING:
 			velocity = Vector2.ZERO
 			
 func _draw() -> void:

@@ -1,9 +1,17 @@
 [gd_scene format=3 uid="uid://beqixlsyh7j66"]
 
-[ext_resource type="Texture2D" uid="uid://d18170llkkkjc" path="res://sprites/textures/interractable_objects/base_igloo/base_igloo.png" id="1_67t76"]
+[ext_resource type="Script" uid="uid://b7oao0nmc12la" path="res://scenes/interractable_objects/ogloo.gd" id="1_3r5w2"]
+[ext_resource type="Texture2D" uid="uid://d18170llkkkjc" path="res://sprites/interractable_objects/base_igloo/base_igloo.png" id="2_3r5w2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
+radius = 110.00455
 
 [node name="Ogloo" type="Area2D" unique_id=1001107508]
+script = ExtResource("1_3r5w2")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=284740613]
 texture_filter = 1
-texture = ExtResource("1_67t76")
+texture = ExtResource("2_3r5w2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1713195801]
+shape = SubResource("CircleShape2D_bhunq")
