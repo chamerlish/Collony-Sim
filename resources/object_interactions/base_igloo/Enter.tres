@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ObjectInteraction" format=3 uid="uid://bco8dghu6104a"]
+
+[ext_resource type="Script" uid="uid://batd37a4nio7h" path="res://resources/object_interactions/object_interaction.gd" id="1_ced2p"]
+
+[resource]
+script = ExtResource("1_ced2p")
+action_name = &"Enter"
+description = "For sleeping and protection against outside dangers"
+metadata/_custom_type_script = "uid://batd37a4nio7h"

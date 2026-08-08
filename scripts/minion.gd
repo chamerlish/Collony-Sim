@@ -24,7 +24,7 @@ var current_state: characterState
 var target_position: Vector2
 var target_speed: float
 var current_speed: float
-var current_using_spot: FishingSpot
+var current_interacting_object: InteractableObjects
 
 var selected: bool = false:
 	set(new_selected):
@@ -71,7 +71,7 @@ func check_select() -> void:
 			selected = false
 
 func free_fishing_spot() -> void:
-	current_using_spot = null
+	#current_using_spot = null
 	current_state = characterState.IDLE
 
 func state_machine() -> void:
@@ -100,13 +100,16 @@ func state_machine() -> void:
 				sprite.flip_h = bool(clamp(velocity.x, 0, 1))
 				selection_outline.flip_h = bool(clamp(velocity.x, 0, 1))
 				for i in get_slide_collision_count():
-					var current_colider = get_slide_collision(i).get_collider() as FishingSpot
-					if current_colider and !current_colider.is_used:
-						current_using_spot = current_colider
-						current_using_spot.is_used = true
-						current_using_spot.free_seal.connect(free_fishing_spot)
-						current_using_spot._start_fishing()
-						current_state = characterState.INTERACTING
+					var interactable_colider = get_slide_collision(i).get_collider() as InteractableObjects
+					#if current_colider and !current_colider.is_used:
+						#current_using_spot = current_colider
+						#current_using_spot.is_used = true
+						#current_using_spot.free_seal.connect(free_fishing_spot)
+						#current_using_spot._start_fishing()
+						#current_state = characterState.INTERACTING
+					if interactable_colider and interactable_colider != current_interacting_object:
+						current_interacting_object = interactable_colider
+						interactable_colider.interract(interaction_action_index, self)
 			queue_redraw()
 			
 		characterState.INTERACTING:
