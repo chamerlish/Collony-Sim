@@ -13,9 +13,12 @@ var callback_action_array: Array[Callable]
 # (-1 meaning it doesnt have no default action)
 @export var default_interaction_index: int = -1
 
-func interract(interation_index, iterator: Minion = null):
+func interact(interation_index, iterator: Minion = null) -> void:
 	var inter_func: Callable = callback_action_array[interation_index]
 	if inter_func.get_argument_count() == 0:
 		inter_func.call()
 	else:
 		inter_func.call(iterator)
+
+func exit(iterator: Minion = null) -> void:
+	return

@@ -2,12 +2,16 @@
 
 [ext_resource type="Script" uid="uid://bdpyybgiypct" path="res://scripts/fishing_spot.gd" id="1_88uy3"]
 [ext_resource type="Texture2D" uid="uid://ltepjxml7a6u" path="res://sprites/fishing_spots/unused_spots/nfishing_spot_1.png" id="2_88uy3"]
+[ext_resource type="Script" uid="uid://batd37a4nio7h" path="res://resources/object_interactions/object_interaction.gd" id="2_m0vdy"]
+[ext_resource type="Resource" uid="uid://o1ecxj62ls5u" path="res://resources/object_interactions/fishing_spot/fish.tres" id="3_puarw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 63.0
 
 [node name="FishingSpot" type="StaticBody2D" unique_id=1744906458]
 script = ExtResource("1_88uy3")
+object_name = &"Fishing Spot"
+available_actions = Array[ExtResource("2_m0vdy")]([ExtResource("3_puarw")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2107290022]
 texture_filter = 1

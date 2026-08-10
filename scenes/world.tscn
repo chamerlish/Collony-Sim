@@ -38,6 +38,7 @@ position = Vector2(41, 0)
 
 [node name="FishingSpot" parent="." unique_id=1744906458 instance=ExtResource("3_71j4m")]
 position = Vector2(-2, -86)
+default_interaction_index = 0
 
 [node name="MinionSelector" type="Control" parent="." unique_id=721690716]
 layout_mode = 3

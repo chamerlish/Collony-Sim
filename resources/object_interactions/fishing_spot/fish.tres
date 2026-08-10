@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ObjectInteraction" format=3 uid="uid://o1ecxj62ls5u"]
+
+[ext_resource type="Script" uid="uid://batd37a4nio7h" path="res://resources/object_interactions/object_interaction.gd" id="1_l76bh"]
+
+[resource]
+script = ExtResource("1_l76bh")
+action_name = &"Fish"
+description = "TODO: WE NEED A DESCRIPTION AND IM TOO LAZY + SEBI SMELLS IM SORRY THATS NOT TRUE"
+metadata/_custom_type_script = "uid://batd37a4nio7h"
