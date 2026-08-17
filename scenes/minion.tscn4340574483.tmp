@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://2f811vnix7fs"]
+
+[ext_resource type="Script" uid="uid://f1gm1ydx4w1i" path="res://scripts/minion.gd" id="1_y8etf"]
+[ext_resource type="Texture2D" uid="uid://xq6ujhti61rd" path="res://sprites/seal_outline.png" id="2_b4arb"]
+[ext_resource type="Texture2D" uid="uid://bcj1xwwsd2b5d" path="res://sprites/seal.png" id="3_b4arb"]
+[ext_resource type="AudioStream" uid="uid://dllel1t2cxymh" path="res://sounds/sfx/squish sfx.wav" id="4_1ddg2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1ddg2"]
+
+[node name="Minion" type="CharacterBody2D" unique_id=1289145001]
+motion_mode = 1
+script = ExtResource("1_y8etf")
+
+[node name="SpriteBundle" type="Node2D" parent="." unique_id=1161396344]
+
+[node name="SelectionOutline" type="Sprite2D" parent="SpriteBundle" unique_id=1529388998]
+visible = false
+modulate = Color(3.2944162, 3.2944162, 3.2944162, 1)
+texture_filter = 1
+texture = ExtResource("2_b4arb")
+
+[node name="Sprite2D" type="Sprite2D" parent="SpriteBundle" unique_id=1680998356]
+texture_filter = 1
+position = Vector2(-1.1920929e-07, -1.1920929e-07)
+texture = ExtResource("3_b4arb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=764601325]
+shape = SubResource("CircleShape2D_1ddg2")
+
+[node name="SquishSFX" type="AudioStreamPlayer2D" parent="." unique_id=286053286]
+stream = ExtResource("4_1ddg2")
+bus = &"SFX"
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=429809433]
+simplify_path = true
+debug_enabled = true
+debug_use_custom = true
+debug_path_custom_color = Color(0.9427375, 0.8726046, 0.7746369, 1)
+debug_path_custom_line_width = 4.0

@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://7colrcc73kwc"]
+
+[ext_resource type="PackedScene" uid="uid://2f811vnix7fs" path="res://scenes/minion.tscn" id="1_nnsk1"]
+[ext_resource type="Texture2D" uid="uid://bbb5bhb37jtqv" path="res://sprites/floor_tile.png" id="2_rwgxs"]
+[ext_resource type="Script" uid="uid://b4ek7lfn0qlru" path="res://scripts/minion_selector.gd" id="3_4wyf3"]
+[ext_resource type="PackedScene" uid="uid://cfs1p7wg27rnj" path="res://scenes/fishing_spot.tscn" id="3_71j4m"]
+[ext_resource type="PackedScene" uid="uid://cgw4lbhud21fd" path="res://scenes/UI/hud.tscn" id="5_71j4m"]
+[ext_resource type="PackedScene" uid="uid://bc4a6j853qemj" path="res://scenes/utils/world_camera.tscn" id="6_7r4gi"]
+[ext_resource type="PackedScene" uid="uid://cfuseyet5m58d" path="res://scenes/utils/music_player.tscn" id="6_qfnet"]
+[ext_resource type="Script" uid="uid://c5jm11hwoyftc" path="res://resources/ost/ost_resource.gd" id="7_4mrxx"]
+[ext_resource type="Resource" uid="uid://blrm2qcfk0tdt" path="res://resources/ost/rats.tres" id="8_7r4gi"]
+[ext_resource type="PackedScene" uid="uid://beqixlsyh7j66" path="res://scenes/interractable_objects/ogloo.tscn" id="10_w7kh3"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_bhunq"]
+vertices = PackedVector2Array(-334.1875, -103, 340.6328, -117.421875, 386, -105.27344, -346.5, -57.101563, 307.42188, -150.63281, 774.47656, -307.40625, 780.9219, 311.2578, 476.72656, -196, 464.57813, -241.36719, 464.57813, -150.63281, 295.27344, -196, -346.5, -148.89844, 431.3672, -117.421875, -739.0469, 314.14844, 307.42188, -241.36719, -380.10156, -182.5, 431.3672, -274.57813, -380.10156, -23.5, -426, -11.1875, -471.90625, -23.5, -505.5, -57.101563, -735.3594, -319, -517.8125, -103, -505.5, -148.90625, -471.89844, -182.5, -426, -194.8125, 340.6328, -274.57813, 386, -286.72656)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 1, 0), PackedInt32Array(5, 6, 7, 8), PackedInt32Array(9, 7, 6), PackedInt32Array(10, 4, 0, 11), PackedInt32Array(12, 9, 6), PackedInt32Array(12, 6, 13, 2), PackedInt32Array(14, 10, 11, 15), PackedInt32Array(5, 8, 16), PackedInt32Array(17, 3, 2), PackedInt32Array(17, 2, 13, 18), PackedInt32Array(19, 18, 13), PackedInt32Array(20, 19, 13), PackedInt32Array(20, 13, 21, 22), PackedInt32Array(23, 22, 21), PackedInt32Array(24, 23, 21), PackedInt32Array(25, 24, 21), PackedInt32Array(26, 14, 15, 25, 21), PackedInt32Array(5, 16, 27), PackedInt32Array(21, 5, 27), PackedInt32Array(21, 27, 26)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-762, -346, 801, -334, 808, 338, -766, 341)])
+agent_radius = 26.79
+
+[node name="world" type="Node2D" unique_id=177771181]
+
+[node name="Background" type="TextureRect" parent="." unique_id=220156065]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -760.0
+offset_top = -336.0
+offset_right = 800.0
+offset_bottom = 336.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_rwgxs")
+stretch_mode = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1235952061]
+
+[node name="minion" parent="." unique_id=1289145001 groups=["selectables"] instance=ExtResource("1_nnsk1")]
+position = Vector2(-149, 17)
+
+[node name="minion2" parent="." unique_id=393651713 groups=["selectables"] instance=ExtResource("1_nnsk1")]
+position = Vector2(41, 0)
+
+[node name="MinionSelector" type="Control" parent="." unique_id=721690716]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_4wyf3")
+
+[node name="HUD" parent="." unique_id=811187789 instance=ExtResource("5_71j4m")]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=417507622]
+navigation_polygon = SubResource("NavigationPolygon_bhunq")
+metadata/_edit_lock_ = true
+
+[node name="Ogloo" parent="NavigationRegion2D" unique_id=1001107508 instance=ExtResource("10_w7kh3")]
+position = Vector2(-426, -103)
+
+[node name="FishingSpot" parent="NavigationRegion2D" unique_id=1744906458 instance=ExtResource("3_71j4m")]
+position = Vector2(386, -196)
+default_interaction_index = 0
+
+[node name="WorldCamera" parent="." unique_id=387235208 instance=ExtResource("6_7r4gi")]
+
+[node name="AudioListener2D" type="AudioListener2D" parent="WorldCamera" unique_id=1914247032]
+current = true
+
+[node name="MusicPlayer" parent="." unique_id=712166401 instance=ExtResource("6_qfnet")]
+music_queue = Array[ExtResource("7_4mrxx")]([ExtResource("8_7r4gi")])

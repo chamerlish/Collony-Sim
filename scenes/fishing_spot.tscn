@@ -23,4 +23,6 @@ shape = SubResource("CircleShape2D_g4v7s")
 [node name="FishingDelayTimer" type="Timer" parent="." unique_id=1699095185]
 wait_time = 4.0
 
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=84619984]
+
 [connection signal="timeout" from="FishingDelayTimer" to="." method="_on_timer_timeout"]

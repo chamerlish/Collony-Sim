@@ -2,6 +2,9 @@ extends CharacterBody2D
 
 class_name Minion
 
+
+@onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D
+
 enum CharacterState{
 	IDLE,
 	WALKING,
@@ -22,8 +25,8 @@ const BOUNCE_PARAM = 0.1
 
 var current_state: CharacterState: 
 	set(new_state):
-		if current_state == CharacterState.INTERACTING:
-			current_interacting_object.exit(self)
+		if current_state == CharacterState.INTERACTING and current_interacting_object:
+			# TODO: trigger exit signal
 			current_interacting_object = null
 		current_state = new_state
 var target_position: Vector2
@@ -67,12 +70,18 @@ func _handle_idle():
 	current_speed = STARTING_SPEED
 
 func _handle_walking():
-	var distance = global_position.distance_to(target_position)
-	var direction = global_position.direction_to(target_position)
+	var distance: float = global_position.distance_to(navigation_agent.target_position)
+	#var direction = global_position.direction_to(target_position)
+	var next_path_position: Vector2 = navigation_agent.get_next_path_position()
+	var direction: Vector2 = to_local(next_path_position).normalized()
 	
-	if distance < 5:
+	#if distance < 5:
+	#	velocity = Vector2.ZERO
+	#	current_state = CharacterState.IDLE
+	if navigation_agent.is_navigation_finished():
 		velocity = Vector2.ZERO
 		current_state = CharacterState.IDLE
+		return
 	else:
 		var desired_speed = target_speed
 		if distance < 100:
@@ -82,15 +91,15 @@ func _handle_walking():
 		current_speed = lerp(current_speed, desired_speed, 0.1)
 		velocity = direction * current_speed
 		
-		sprite.flip_h = bool(clamp(velocity.x, 0, 1))
+		var is_sprite_flipped: bool = velocity.x > 0
+		sprite.flip_h = is_sprite_flipped
+		selection_outline.flip_h = is_sprite_flipped
 		
-		
-		selection_outline.flip_h = bool(clamp(velocity.x, 0, 1))
 		for i in get_slide_collision_count():
 			var interactable_colider = get_slide_collision(i).get_collider() as InteractableObjects
 			if interactable_colider and interactable_colider != current_interacting_object:
 				current_interacting_object = interactable_colider
-				interactable_colider.interact(interaction_action_index, self)
+				#interactable_colider.interact(interaction_action_index, self)
 				current_state = CharacterState.INTERACTING
 
 func state_machine() -> void:
@@ -99,18 +108,56 @@ func state_machine() -> void:
 			_handle_idle()
 		CharacterState.WALKING:
 			_handle_walking()
-				
-			queue_redraw()
 			
-func _draw() -> void:
-	if current_state != CharacterState.WALKING:
-		return
-	draw_line(Vector2.ZERO, to_local(target_position), Color.WHITE, 3.0)
+			#queue_redraw()
+
+
+	
+func _actor_setup(target: Vector2):
+	navigation_agent.target_position = target
+	trajectory_line.clear()
 
 func _process(delta: float) -> void:
 	state_machine()
 	move_and_slide()
 	reset_sprite_size(delta)
+	trajectory_node.points = draw_nav_trajectory(navigation_agent)
+
+@onready var trajectory_node: Line2D = get_node("NavigationLinePreset").duplicate()
+var trajectory_line: PackedVector2Array
+
+func _ready() -> void:
+	get_tree().current_scene.add_child.call_deferred(trajectory_node)
+
+func draw_nav_trajectory(nav_agent: NavigationAgent2D) -> PackedVector2Array:
+	if trajectory_line.is_empty():
+		trajectory_line = get_round_path(nav_agent.get_current_navigation_path())
+
+	if trajectory_line.size() <= 1:
+		return []
+	
+	
+	if global_position.distance_to(trajectory_line[1]) <= 30.0:
+		trajectory_line.remove_at(0)
+	
+	
+	trajectory_line.set(0, global_position)
+	return trajectory_line
+
+func get_round_path(path: PackedVector2Array) -> PackedVector2Array:
+	var interval: float = 0.1
+	var amount_inter_per_point: int = 100
+	var return_path: PackedVector2Array
+	
+	for i: int in range(path.size()):
+		for y in range(amount_inter_per_point + 1):
+			if y == 0 or i - y <= 0 or i + y >= path.size() - 1:
+				return_path.append(path[i])
+				continue
+			return_path.append(path[i - y].lerp(path[i - (y + 1)], interval))
+			return_path.append(path[i + y].lerp(path[i + (y - 1)], 1.0 - interval))
+	
+	return return_path
 	
 func reset_sprite_size(delta: float):
 	sprite_bundle.scale = sprite_bundle.scale.lerp(DEFAULT_SPRITE_SIZE, delta * 10)
@@ -130,5 +177,6 @@ func _input(event: InputEvent) -> void:
 					
 				if selected:
 					target_position = mouse_position
+					_actor_setup.call_deferred(target_position)
 					current_state = CharacterState.WALKING
 					selected = false

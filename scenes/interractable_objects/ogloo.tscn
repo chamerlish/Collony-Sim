@@ -6,7 +6,7 @@
 [ext_resource type="Resource" uid="uid://bco8dghu6104a" path="res://resources/object_interactions/base_igloo/Enter.tres" id="3_0y67y"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
-radius = 110.00455
+radius = 64.070274
 
 [node name="BaseOgloo" type="StaticBody2D" unique_id=1355129581]
 script = ExtResource("1_3r5w2")

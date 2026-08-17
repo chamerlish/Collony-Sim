@@ -5,12 +5,25 @@
 [ext_resource type="Texture2D" uid="uid://bcj1xwwsd2b5d" path="res://sprites/seal.png" id="3_b4arb"]
 [ext_resource type="AudioStream" uid="uid://dllel1t2cxymh" path="res://sounds/sfx/squish sfx.wav" id="4_1ddg2"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(32, 32)
+[sub_resource type="CircleShape2D" id="CircleShape2D_1ddg2"]
+
+[sub_resource type="Curve" id="Curve_1ddg2"]
+_data = [Vector2(0, 0), 10.0, 0.0, 0, 0, Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 0.8982035), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_qqrhl"]
+offsets = PackedFloat32Array(0.0070921984, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.61960787, 0.7137255, 1, 1)
 
 [node name="Minion" type="CharacterBody2D" unique_id=1289145001]
 motion_mode = 1
 script = ExtResource("1_y8etf")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=429809433]
+simplify_path = true
+simplify_epsilon = 3.095
+debug_use_custom = true
+debug_path_custom_line_width = 4.0
 
 [node name="SpriteBundle" type="Node2D" parent="." unique_id=1161396344]
 
@@ -26,8 +39,18 @@ position = Vector2(-1.1920929e-07, -1.1920929e-07)
 texture = ExtResource("3_b4arb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=764601325]
-shape = SubResource("RectangleShape2D_g4v7s")
+shape = SubResource("CircleShape2D_1ddg2")
 
 [node name="SquishSFX" type="AudioStreamPlayer2D" parent="." unique_id=286053286]
 stream = ExtResource("4_1ddg2")
 bus = &"SFX"
+
+[node name="NavigationLinePreset" type="Line2D" parent="." unique_id=238832365]
+z_index = -4
+width_curve = SubResource("Curve_1ddg2")
+gradient = SubResource("Gradient_qqrhl")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+round_precision = 15
+antialiased = true
