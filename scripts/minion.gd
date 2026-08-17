@@ -145,20 +145,32 @@ func draw_nav_trajectory(nav_agent: NavigationAgent2D) -> PackedVector2Array:
 	return trajectory_line
 
 func get_round_path(path: PackedVector2Array) -> PackedVector2Array:
-	var interval: float = 0.1
-	var amount_inter_per_point: int = 100
-	var return_path: PackedVector2Array
-	
-	for i: int in range(path.size()):
-		for y in range(amount_inter_per_point + 1):
-			if y == 0 or i - y <= 0 or i + y >= path.size() - 1:
-				return_path.append(path[i])
-				continue
-			return_path.append(path[i - y].lerp(path[i - (y + 1)], interval))
-			return_path.append(path[i + y].lerp(path[i + (y - 1)], 1.0 - interval))
-	
+	var return_path: PackedVector2Array 
+	var round_distance: float = 20.0
+
+	if path.size() <= 2:
+		return path
+
+	return_path.append(path[0])
+
+	for i: int in range(1, path.size() - 1):
+		var previous: Vector2 = path[i - 1]
+		var current: Vector2 = path[i]
+		var next: Vector2 = path[i + 1]
+
+		var direction_to_corner: Vector2 = previous.direction_to(current)
+		var direction_from_corner: Vector2 = current.direction_to(next)
+
+		var before_corner: Vector2 = current - direction_to_corner * round_distance
+		var after_corner: Vector2 = current + direction_from_corner * round_distance
+
+		return_path.append(before_corner)
+		return_path.append(after_corner)
+
+	return_path.append(path[path.size() - 1])
+
 	return return_path
-	
+
 func reset_sprite_size(delta: float):
 	sprite_bundle.scale = sprite_bundle.scale.lerp(DEFAULT_SPRITE_SIZE, delta * 10)
 
