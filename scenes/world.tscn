@@ -12,8 +12,8 @@
 [ext_resource type="PackedScene" uid="uid://beqixlsyh7j66" path="res://scenes/interractable_objects/ogloo.tscn" id="10_w7kh3"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_bhunq"]
-vertices = PackedVector2Array(-334.1875, -103, 340.6328, -117.421875, 386, -105.27344, -346.5, -57.101563, 307.42188, -150.63281, 774.47656, -307.40625, 780.9219, 311.2578, 476.72656, -196, 464.57813, -241.36719, 464.57813, -150.63281, 295.27344, -196, -346.5, -148.89844, 431.3672, -117.421875, -739.0469, 314.14844, 307.42188, -241.36719, -380.10156, -182.5, 431.3672, -274.57813, -380.10156, -23.5, -426, -11.1875, -471.90625, -23.5, -505.5, -57.101563, -735.3594, -319, -517.8125, -103, -505.5, -148.90625, -471.89844, -182.5, -426, -194.8125, 340.6328, -274.57813, 386, -286.72656)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 1, 0), PackedInt32Array(5, 6, 7, 8), PackedInt32Array(9, 7, 6), PackedInt32Array(10, 4, 0, 11), PackedInt32Array(12, 9, 6), PackedInt32Array(12, 6, 13, 2), PackedInt32Array(14, 10, 11, 15), PackedInt32Array(5, 8, 16), PackedInt32Array(17, 3, 2), PackedInt32Array(17, 2, 13, 18), PackedInt32Array(19, 18, 13), PackedInt32Array(20, 19, 13), PackedInt32Array(20, 13, 21, 22), PackedInt32Array(23, 22, 21), PackedInt32Array(24, 23, 21), PackedInt32Array(25, 24, 21), PackedInt32Array(26, 14, 15, 25, 21), PackedInt32Array(5, 16, 27), PackedInt32Array(21, 5, 27), PackedInt32Array(21, 27, 26)])
+vertices = PackedVector2Array(-254.27344, -103, 340.6328, -117.421875, 386, -105.27344, -277.27344, -17.132813, 307.42188, -150.63281, 774.47656, -307.40625, 780.9219, 311.2578, 476.72656, -196, 464.57813, -241.36719, 464.57813, -150.63281, 431.3672, -117.421875, -739.0469, 314.14844, 295.27344, -196, -277.27344, -188.86719, 307.42188, -241.36719, -340.1328, -251.72656, 431.3672, -274.57813, 340.6328, -274.57813, -340.1328, 45.726563, -426, 68.72656, -511.8672, 45.726563, -574.72656, -17.132813, -735.3594, -319, -597.72656, -103, -574.72656, -188.86719, -511.8672, -251.72656, -426, -274.72656, 386, -286.72656)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 1, 0), PackedInt32Array(5, 6, 7, 8), PackedInt32Array(9, 7, 6), PackedInt32Array(10, 9, 6), PackedInt32Array(10, 6, 11, 2), PackedInt32Array(12, 4, 0, 13), PackedInt32Array(14, 12, 13, 15), PackedInt32Array(5, 8, 16), PackedInt32Array(17, 14, 15), PackedInt32Array(18, 3, 2), PackedInt32Array(18, 2, 11, 19), PackedInt32Array(20, 19, 11), PackedInt32Array(21, 20, 11), PackedInt32Array(21, 11, 22, 23), PackedInt32Array(24, 23, 22), PackedInt32Array(25, 24, 22), PackedInt32Array(26, 25, 22), PackedInt32Array(26, 22, 5), PackedInt32Array(15, 26, 5, 27), PackedInt32Array(5, 16, 27), PackedInt32Array(15, 27, 17)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-762, -346, 801, -334, 808, 338, -766, 341)])
 agent_radius = 26.79
 
@@ -40,7 +40,13 @@ stretch_mode = 1
 [node name="minion" parent="." unique_id=1289145001 groups=["selectables"] instance=ExtResource("1_nnsk1")]
 position = Vector2(-149, 17)
 
+[node name="minion2" parent="." unique_id=546461543 groups=["selectables"] instance=ExtResource("1_nnsk1")]
+position = Vector2(-2, -171)
+
 [node name="MinionSelector" type="Control" parent="." unique_id=721690716]
+unique_name_in_owner = true
+z_index = 4096
+z_as_relative = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0

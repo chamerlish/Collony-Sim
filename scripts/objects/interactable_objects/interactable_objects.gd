@@ -13,12 +13,18 @@ var callback_action_array: Array[Callable]
 # (-1 meaning it doesnt have no default action)
 @export var default_interaction_index: int = -1
 
-func interact(interation_index, iterator: Minion = null) -> void:
+func _ready() -> void:
+	EventHandler.interact_with_object.connect(interact)
+
+
+func interact(station: InteractableObjects, interation_index: int, iterator: Minion) -> void:
+	if !station == self:
+		return
 	var inter_func: Callable = callback_action_array[interation_index]
 	if inter_func.get_argument_count() == 0:
 		inter_func.call()
-	else:
-		inter_func.call(iterator)
+	else: # lol frankly i forgot what i was trying to do here
+		inter_func.call(station, interation_index, iterator)
 
 func exit(iterator: Minion = null) -> void:
 	return

@@ -11,6 +11,7 @@ enum CharacterState{
 	INTERACTING,
 }
 
+
 # this is to compare it with the interactable objects available field of actions enum
 var interaction_action_index: int 
 
@@ -55,21 +56,20 @@ var selected: bool = false:
 
 @onready var squish_sfx: AudioStreamPlayer2D = $SquishSFX
 
-func _play_squish_sfx():
+func _play_squish_sfx() -> void:
 	squish_sfx.pitch_scale = randf_range(0.8, 1.2)
 	squish_sfx.volume_db = randf_range(-1, 1)
 	squish_sfx.play()
 
-func _bounce():
+func _bounce() -> void:
 	var x_scale = randf_range(BOUNCE_PARAM, SIZE_SUM - BOUNCE_PARAM)
 	sprite_bundle.scale = Vector2(x_scale, SIZE_SUM - x_scale)
 	_play_squish_sfx()
-	
 
-func _handle_idle():
+func _handle_idle() -> void:
 	current_speed = STARTING_SPEED
 
-func _handle_walking():
+func _handle_walking() -> void:
 	var distance: float = global_position.distance_to(navigation_agent.target_position)
 	#var direction = global_position.direction_to(target_position)
 	var next_path_position: Vector2 = navigation_agent.get_next_path_position()
@@ -111,8 +111,6 @@ func state_machine() -> void:
 			
 			#queue_redraw()
 
-
-	
 func _actor_setup(target: Vector2):
 	navigation_agent.target_position = target
 	trajectory_line.clear()
@@ -126,9 +124,15 @@ func _process(delta: float) -> void:
 @onready var trajectory_node: Line2D = get_node("NavigationLinePreset").duplicate()
 var trajectory_line: PackedVector2Array
 
+
+var mouse_hover: bool = false
+@onready var interaction_zone: Area2D = $InteractionZone
+
 func _ready() -> void:
 	get_tree().current_scene.add_child.call_deferred(trajectory_node)
-
+	interaction_zone.mouse_entered.connect(func(): mouse_hover = true)
+	interaction_zone.mouse_exited.connect(func(): mouse_hover = false)
+	
 func draw_nav_trajectory(nav_agent: NavigationAgent2D) -> PackedVector2Array:
 	if trajectory_line.is_empty():
 		trajectory_line = get_round_path(nav_agent.get_current_navigation_path())
@@ -171,24 +175,37 @@ func get_round_path(path: PackedVector2Array) -> PackedVector2Array:
 
 	return return_path
 
-func reset_sprite_size(delta: float):
+func reset_sprite_size(delta: float) -> void:
 	sprite_bundle.scale = sprite_bundle.scale.lerp(DEFAULT_SPRITE_SIZE, delta * 10)
 
 func is_in_selection_box(top_left: Vector2, bottom_right: Vector2) -> bool:
 	return (global_position.x > top_left.x and global_position.y > top_left.y) and (global_position.x < bottom_right.x and global_position.y < bottom_right.y)
 
+@onready var minion_selector: MinionSelector = %MinionSelector
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
-				var mouse_position = get_global_mouse_position()
-			
-				if mouse_position.distance_to(global_position) < 25:
+				if mouse_hover:
 					selected = !selected
 					return
-					
-				if selected:
-					target_position = mouse_position
-					_actor_setup.call_deferred(target_position)
-					current_state = CharacterState.WALKING
-					selected = false
+			else:
+				if selected or not minion_selector.is_selecting:
+					return
+
+func set_target_start_walking(assigned_position: Vector2):
+	if mouse_hover:
+		return
+	target_position = assigned_position
+	_actor_setup.call_deferred(assigned_position)
+	current_state = CharacterState.WALKING
+	selected = false
+
+var target_interactable_object: InteractableObjects
+
+func _on_interaction_zone_body_entered(body: Node2D) -> void:
+	if body == target_interactable_object:
+		current_interacting_object = body as InteractableObjects
+		#interactable_colider.interact(interaction_action_index, self)
+		current_state = CharacterState.INTERACTING
