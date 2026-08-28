@@ -7,7 +7,7 @@ var top_left: Vector2
 var bottom_right: Vector2
 var box_size: Vector2
 
-var is_shift_selecting: bool
+
 
 var is_holding: bool # this is for click hold
 var is_selecting: bool # this will turn true only when u are holding and moving your mouse
@@ -22,13 +22,16 @@ func get_group_selectable() -> void:
 			selectables.append(selectable_node)
 
 func update_selection() -> void:
+	var is_shift_selecting: bool = Input.is_action_pressed("shift_select")
 	for minion: Minion in selectables:
 		if minion.is_in_selection_box(top_left, bottom_right):
-			minion.selected = true
 			if minion not in current_selection:
 				current_selection.append(minion)
+			minion.selected = true
 		else:
-			if !is_shift_selecting and minion in current_selection:
+			
+			if not is_shift_selecting and (minion in current_selection):
+				
 				 # the lader condition is to not uncheck old selected
 				current_selection.erase(minion)
 				minion.selected = false
@@ -51,8 +54,6 @@ func _input(event: InputEvent) -> void:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
 				start_pos = get_local_mouse_position()
-				if Input.is_action_pressed("shift_select"):
-					is_shift_selecting = true
 				is_holding = true
 			else:
 				if not is_selecting:
@@ -61,7 +62,6 @@ func _input(event: InputEvent) -> void:
 							minion.set_target_start_walking(get_global_mouse_position())
 				is_holding = false
 				is_selecting = false
-				is_shift_selecting = false
 				queue_redraw()
 
 		elif is_holding and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
