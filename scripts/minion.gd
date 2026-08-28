@@ -1,6 +1,4 @@
-extends CharacterBody2D
-
-class_name Minion
+class_name Minion extends Entity
 
 
 @onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D

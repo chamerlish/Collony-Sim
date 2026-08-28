@@ -30,6 +30,12 @@ EventHandler="*uid://i5v2e8d6hpps"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[file_customization]
+
+folder_colors={
+"res://scripts/": "yellow"
+}
+
 [global_group]
 
 selectables="seals and so on (anything thats selectable)"

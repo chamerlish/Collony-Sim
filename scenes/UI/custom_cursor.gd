@@ -5,10 +5,7 @@ const MOUSE_SPEED: float = 20.5
 const PRESSED_MOD: float = 0.9
 
 @onready var mouse_origin: Marker2D = $MouseOrigin
-
-
 @onready var mouse_texture: Sprite2D = $MouseOrigin/MouseTexture
-
 
 enum MouseState {
 	IDLE,
