@@ -18,11 +18,24 @@ colors = PackedColorArray(1, 1, 1, 1, 0.61960787, 0.7137255, 1, 1)
 [sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
 radius = 37.12142
 
-[node name="Minion" type="CharacterBody2D" unique_id=1289145001]
+[node name="Minion" type="CharacterBody2D" unique_id=1289145001 node_paths=PackedStringArray("navigation_agent", "health_bar")]
 motion_mode = 1
 wall_min_slide_angle = 0.0
 script = ExtResource("1_y8etf")
+navigation_agent = NodePath("NavigationAgent2D")
+health_bar = NodePath("HealthBar")
 metadata/_edit_horizontal_guides_ = [-144.0]
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=798732269]
+modulate = Color(1, 1, 1, 0)
+offset_left = -58.0
+offset_top = -67.0
+offset_right = 58.0
+offset_bottom = -40.0
+max_value = 10.0
+value = 10.0
+allow_lesser = true
+show_percentage = false
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=429809433]
 simplify_path = true

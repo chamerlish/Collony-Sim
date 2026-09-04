@@ -1,8 +1,5 @@
 class_name Minion extends Entity
 
-
-@onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D
-
 enum CharacterState{
 	IDLE,
 	WALKING,
@@ -67,6 +64,12 @@ func _bounce() -> void:
 func _handle_idle() -> void:
 	current_speed = STARTING_SPEED
 
+func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed("ui_accept"): 
+		EventHandler.entity_hp_altered.emit(self, self, -2)
+		print("he")
+
+
 func _handle_walking() -> void:
 	var distance: float = global_position.distance_to(navigation_agent.target_position)
 	#var direction = global_position.direction_to(target_position)
@@ -130,6 +133,7 @@ func _ready() -> void:
 	get_tree().current_scene.add_child.call_deferred(trajectory_node)
 	interaction_zone.mouse_entered.connect(func(): mouse_hover = true)
 	interaction_zone.mouse_exited.connect(func(): mouse_hover = false)
+	_connect_signal()
 	
 func draw_nav_trajectory(nav_agent: NavigationAgent2D) -> PackedVector2Array:
 	if trajectory_line.is_empty():
